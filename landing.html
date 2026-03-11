@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Соцпроект — Гайд для молодых студенческих семей Ленобласти</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .container { padding: 0 2rem; } }
+
+    .icon { display: inline-block; flex-shrink: 0; }
+    .icon svg { display: block; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #f1f5f9;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: #d1fae5;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-text { display: flex; flex-direction: column; }
+    .logo-title { font-weight: 700; font-size: 1.1rem; color: #0f172a; line-height: 1.2; }
+    .logo-sub { font-size: 0.75rem; color: #64748b; font-weight: 500; }
+    nav.desktop-nav { display: none; gap: 2rem; align-items: center; }
+    @media (min-width: 1024px) { nav.desktop-nav { display: flex; } }
+    nav.desktop-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #475569;
+      transition: color 0.2s;
+    }
+    nav.desktop-nav a:hover { color: #059669; }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #059669; color: #fff;
+      border: none; padding: 10px 20px; border-radius: 9999px;
+      font-size: 0.875rem; font-weight: 600;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .btn-download:hover { background: #047857; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .desktop-cta { display: none; }
+    @media (min-width: 1024px) { .desktop-cta { display: flex; } }
+    .burger-btn {
+      display: flex; align-items: center; justify-content: center;
+      background: none; border: none;
+      padding: 8px; color: #475569;
+    }
+    .burger-btn:hover { color: #0f172a; }
+    @media (min-width: 1024px) { .burger-btn { display: none; } }
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 80px; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid #f1f5f9;
+      padding: 8px 16px 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      animation: slideDown 0.2s ease;
+    }
+    .mobile-nav.open { display: block; }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+    .mobile-nav a {
+      display: block; padding: 12px; border-radius: 8px;
+      font-size: 1rem; font-weight: 500; color: #334155;
+      transition: color 0.2s, background 0.2s;
+    }
+    .mobile-nav a:hover { color: #059669; background: #ecfdf5; }
+    .mobile-nav .btn-download-mobile {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; background: #059669; color: #fff;
+      border: none; padding: 14px; border-radius: 12px;
+      font-size: 1rem; font-weight: 600; margin-top: 12px;
+      transition: background 0.2s;
+    }
+    .mobile-nav .btn-download-mobile:hover { background: #047857; }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      padding: 80px 0 96px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    @media (min-width: 1024px) { #hero { padding: 128px 0 160px; } }
+    .hero-bg-1, .hero-bg-2 {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; z-index: 0;
+    }
+    .hero-bg-1 {
+      top: -25%; right: -25%;
+      width: 50%; height: 50%;
+      background: #dbeafe; filter: blur(80px); opacity: 0.5;
+    }
+    .hero-bg-2 {
+      top: 50%; left: -25%;
+      width: 50%; height: 50%;
+      background: #d1fae5; filter: blur(80px); opacity: 0.5;
+    }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; gap: 48px; align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 9999px;
+      font-weight: 600; font-size: 0.875rem; margin-bottom: 24px;
+      background: #dbeafe; color: #1e40af;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    h1 span { color: #059669; }
+    .hero-desc {
+      font-size: 1.125rem; color: #475569; margin-bottom: 32px; line-height: 1.7;
+    }
+    .hero-btns {
+      display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px;
+    }
+    @media (min-width: 640px) { .hero-btns { flex-direction: row; } }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: #059669; color: #fff;
+      padding: 16px 32px; border-radius: 12px;
+      font-size: 1.125rem; font-weight: 700; border: none;
+      box-shadow: 0 8px 24px rgba(5,150,105,0.25);
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #047857; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 16px 32px; border-radius: 12px;
+      font-size: 1.125rem; font-weight: 700;
+      color: #334155; background: #fff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: #a7f3d0; background: #ecfdf5; }
+    .hero-checks { display: flex; flex-wrap: wrap; gap: 16px; }
+    .hero-check {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.875rem; color: #64748b; font-weight: 500;
+    }
+    .hero-image-wrap {
+      position: relative;
+    }
+    .hero-image-box {
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.12);
+      border: 8px solid #fff;
+      position: relative;
+    }
+    .hero-image-box img { width: 100%; height: 500px; object-fit: cover; }
+    .floating-card {
+      display: none;
+      position: absolute; bottom: -24px; left: -24px;
+      background: #fff; padding: 24px; border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      border: 1px solid #f1f5f9; max-width: 280px;
+    }
+    @media (min-width: 768px) { .floating-card { display: block; } }
+    .floating-card-top { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .floating-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #dbeafe; display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; font-weight: 700; color: #1d4ed8;
+    }
+    .floating-label { font-size: 0.875rem; color: #64748b; font-weight: 500; }
+    .floating-value { font-weight: 700; color: #0f172a; }
+    .progress-bar { height: 8px; background: #f1f5f9; border-radius: 9999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 75%; background: #10b981; border-radius: 9999px; }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 80px 0; }
+    .section-header { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+    h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800; color: #0f172a; margin-bottom: 16px;
+    }
+    .section-desc { font-size: 1.125rem; color: #475569; }
+
+    /* ===== FEDERAL SUPPORT ===== */
+    #federal { background: #fff; }
+    .federal-grid { display: grid; gap: 24px; }
+    @media (min-width: 768px) { .federal-grid { grid-template-columns: 1fr 1fr; } }
+    .federal-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 32px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      transition: box-shadow 0.2s;
+    }
+    .federal-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.09); }
+    .federal-card-top {
+      display: flex; flex-direction: column; gap: 16px;
+      justify-content: space-between; margin-bottom: 24px;
+    }
+    @media (min-width: 640px) { .federal-card-top { flex-direction: row; align-items: center; } }
+    .card-icon {
+      width: 56px; height: 56px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid; flex-shrink: 0;
+    }
+    .card-icon.blue { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
+    .card-icon.emerald { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+    .card-icon.purple { background: #faf5ff; color: #7c3aed; border-color: #ddd6fe; }
+    .card-icon.rose { background: #fff1f2; color: #e11d48; border-color: #fecdd3; }
+    .card-amount { text-align: right; }
+    .card-amount-value { font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+    .card-amount-desc { font-size: 0.875rem; font-weight: 500; color: #64748b; }
+    .federal-card h3 { font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-bottom: 16px; }
+    .amount-secondary {
+      background: #f8fafc; padding: 12px; border-radius: 8px;
+      border: 1px solid #f1f5f9; margin-bottom: 16px; font-size: 0.875rem;
+    }
+    .amount-secondary strong { color: #1e293b; }
+    .amount-secondary span { color: #475569; }
+    .card-details { border-top: 1px solid #f1f5f9; padding-top: 16px; margin-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card-detail-label {
+      font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em;
+      font-weight: 700; color: #94a3b8; display: block; margin-bottom: 4px;
+    }
+    .card-detail-text { font-size: 0.875rem; color: #334155; }
+
+    /* ===== STUDENT BENEFITS ===== */
+    #student-benefits { background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+    .benefits-layout { display: flex; flex-direction: column; gap: 48px; align-items: flex-start; }
+    @media (min-width: 1024px) { .benefits-layout { flex-direction: row; align-items: center; } }
+    .benefits-left { width: 100%; }
+    @media (min-width: 1024px) { .benefits-left { width: 33.333%; } }
+    .benefits-left h2 { text-align: left; margin-bottom: 24px; }
+    .benefits-left p { font-size: 1.125rem; color: #475569; margin-bottom: 32px; }
+    .benefits-quote {
+      background: #059669; color: #fff;
+      padding: 24px; border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(5,150,105,0.2);
+    }
+    .benefits-quote p { font-size: 1.0625rem; font-style: italic; line-height: 1.7; }
+    .benefits-right { width: 100%; }
+    @media (min-width: 1024px) { .benefits-right { width: 66.667%; } }
+    .benefits-grid { display: grid; gap: 16px; }
+    @media (min-width: 640px) { .benefits-grid { grid-template-columns: 1fr 1fr; } }
+    .benefit-card {
+      background: #fff; padding: 24px; border-radius: 16px;
+      border: 1px solid #f1f5f9; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      transition: border-color 0.2s;
+    }
+    .benefit-card:hover { border-color: #cbd5e1; }
+    .benefit-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+    }
+    .benefit-icon.blue { background: #eff6ff; color: #2563eb; }
+    .benefit-icon.amber { background: #fffbeb; color: #d97706; }
+    .benefit-icon.emerald { background: #ecfdf5; color: #059669; }
+    .benefit-icon.purple { background: #faf5ff; color: #7c3aed; }
+    .benefit-card h3 { font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .benefit-card p { font-size: 0.875rem; color: #475569; line-height: 1.6; }
+
+    /* ===== HOUSING ===== */
+    #housing { background: #fff; }
+    .housing-grid { display: grid; gap: 32px; }
+    @media (min-width: 768px) { .housing-grid { grid-template-columns: 1fr 1fr; } }
+    .housing-card-dark {
+      position: relative; overflow: hidden;
+      border-radius: 24px; background: #0f172a; color: #fff;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+    }
+    .housing-card-dark-glow {
+      position: absolute; top: 0; right: 0;
+      width: 256px; height: 256px; border-radius: 50%;
+      background: #3b82f6; mix-blend-mode: multiply;
+      filter: blur(80px); opacity: 0.3; pointer-events: none;
+    }
+    .housing-card-content { position: relative; z-index: 1; padding: 40px; display: flex; flex-direction: column; height: 100%; }
+    .housing-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+    .housing-icon-box { background: rgba(255,255,255,0.1); padding: 12px; border-radius: 16px; }
+    .housing-badge {
+      font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 9999px;
+    }
+    .housing-badge.blue { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+    .housing-badge.emerald { background: #a7f3d0; color: #065f46; }
+    .housing-card-dark h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+    .housing-card-dark p { color: #cbd5e1; font-size: 0.875rem; line-height: 1.7; flex-grow: 1; margin-bottom: 32px; }
+    .housing-details-dark {
+      background: rgba(255,255,255,0.06); padding: 20px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 16px;
+    }
+    .housing-detail-item { display: flex; align-items: flex-start; gap: 12px; font-size: 0.875rem; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+    .dot-blue { background: #60a5fa; }
+    .dot-emerald { background: #10b981; }
+    .housing-detail-item span strong { color: #94a3b8; font-weight: 500; }
+    .housing-card-light {
+      position: relative; overflow: hidden;
+      border-radius: 24px; background: #ecfdf5; color: #0f172a;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      border: 1px solid #a7f3d0;
+    }
+    .housing-card-light-glow {
+      position: absolute; bottom: -96px; right: -96px;
+      width: 256px; height: 256px; border-radius: 50%;
+      background: #a7f3d0; mix-blend-mode: multiply;
+      filter: blur(80px); opacity: 0.5; pointer-events: none;
+    }
+    .housing-card-light h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; color: #0f172a; }
+    .housing-card-light p { color: #475569; font-size: 0.875rem; line-height: 1.7; flex-grow: 1; margin-bottom: 32px; }
+    .housing-details-light {
+      background: #fff; padding: 20px; border-radius: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #ecfdf5;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .housing-detail-item-light { display: flex; align-items: flex-start; gap: 12px; font-size: 0.875rem; }
+    .housing-detail-item-light strong { color: #64748b; font-weight: 500; }
+
+    /* ===== REGIONAL ===== */
+    #regional { background: #eff6ff; border-top: 1px solid #bfdbfe; border-bottom: 1px solid #bfdbfe; }
+    .regional-layout { display: flex; flex-direction: column; gap: 48px; align-items: flex-start; }
+    @media (min-width: 1024px) { .regional-layout { flex-direction: row; } }
+    .regional-left { width: 100%; }
+    @media (min-width: 1024px) { .regional-left { width: 33.333%; position: sticky; top: 96px; } }
+    .regional-left h2 { text-align: left; margin-bottom: 24px; }
+    .regional-left p { font-size: 1.125rem; color: #475569; margin-bottom: 32px; }
+    .regional-img { width: 100%; height: 192px; object-fit: cover; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .regional-right { width: 100%; }
+    @media (min-width: 1024px) { .regional-right { width: 66.667%; } }
+    .regional-card {
+      background: #fff; border-radius: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0; overflow: hidden;
+    }
+    .regional-item {
+      padding: 32px; border-bottom: 1px solid #f1f5f9;
+      display: flex; flex-direction: column; gap: 24px; align-items: flex-start;
+      transition: background 0.2s;
+    }
+    @media (min-width: 768px) { .regional-item { flex-direction: row; } }
+    .regional-item:last-child { border-bottom: none; }
+    .regional-item:hover { background: #f8fafc; }
+    .regional-item-icon {
+      width: 64px; height: 64px; background: #eff6ff; color: #1d4ed8;
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .regional-item-body { flex: 1; }
+    .regional-item-body h3 { font-size: 1.125rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .regional-item-body p { font-size: 0.875rem; color: #475569; line-height: 1.6; margin-bottom: 16px; }
+    .amount-pill {
+      display: inline-flex;
+      background: #fff; padding: 8px 16px; border-radius: 12px;
+      border: 1px solid #e2e8f0; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      font-size: 0.875rem; font-weight: 700; color: #1e293b;
+    }
+    .regional-note {
+      background: #f8fafc; padding: 24px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem; color: #64748b; display: flex; gap: 12px; align-items: flex-start;
+    }
+    .regional-note-star { color: #3b82f6; font-weight: 700; font-size: 1.25rem; line-height: 1; margin-top: 2px; }
+
+    /* ===== ALGORITHM ===== */
+    #algorithm { background: #fff; }
+    .algorithm-wrap { position: relative; }
+    .connector-line {
+      display: none;
+      position: absolute; top: 40px; left: 40px; right: 40px;
+      height: 1px; background: #f1f5f9; z-index: 0;
+    }
+    @media (min-width: 1024px) { .connector-line { display: block; } }
+    .algorithm-grid {
+      position: relative; z-index: 1;
+      display: grid; gap: 24px;
+    }
+    @media (min-width: 768px) { .algorithm-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .algorithm-grid { grid-template-columns: repeat(6, 1fr); } }
+    .step-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .step-icon-wrap { position: relative; margin-bottom: 24px; }
+    .step-icon-outer {
+      width: 80px; height: 80px; border-radius: 16px;
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    }
+    .step-icon-inner {
+      width: 64px; height: 64px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-icon-inner.blue { background: #dbeafe; color: #2563eb; }
+    .step-icon-inner.purple { background: #ede9fe; color: #7c3aed; }
+    .step-icon-inner.amber { background: #fef3c7; color: #d97706; }
+    .step-icon-inner.rose { background: #ffe4e6; color: #e11d48; }
+    .step-icon-inner.emerald { background: #d1fae5; color: #059669; }
+    .step-icon-inner.indigo { background: #e0e7ff; color: #4338ca; }
+    .step-number {
+      position: absolute; top: -12px; right: -12px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #0f172a; color: #fff;
+      font-weight: 700; font-size: 0.875rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .step-item h3 { font-size: 0.9375rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .step-item p { font-size: 0.8125rem; color: #64748b; line-height: 1.6; }
+
+    /* ===== CONTACTS ===== */
+    #contacts { background: #0f172a; color: #fff; }
+    .contacts-grid { display: grid; gap: 48px; }
+    @media (min-width: 1024px) { .contacts-grid { grid-template-columns: 1fr 1fr; } }
+    #contacts h2 { color: #fff; margin-bottom: 24px; }
+    #contacts > .container > .contacts-grid > div > p {
+      color: #cbd5e1; font-size: 1.125rem; margin-bottom: 40px;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 32px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 20px; }
+    .contact-icon {
+      width: 48px; height: 48px; background: #1e293b;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      border: 1px solid #334155; flex-shrink: 0;
+    }
+    .contact-title { font-size: 1.0625rem; font-weight: 700; margin-bottom: 4px; }
+    .contact-phone {
+      font-size: 1.5rem; font-weight: 700;
+      transition: color 0.2s;
+    }
+    .contact-phone.emerald { color: #34d399; }
+    .contact-phone.emerald:hover { color: #6ee7b7; }
+    .contact-phone.blue { color: #60a5fa; }
+    .contact-phone.blue:hover { color: #93c5fd; }
+    .contact-note { font-size: 0.875rem; color: #94a3b8; margin-top: 8px; }
+    .contacts-panel {
+      background: #1e293b; padding: 32px; border-radius: 24px;
+      border: 1px solid #334155; box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+    }
+    .contacts-panel h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 24px; }
+    .resource-links { display: flex; flex-direction: column; gap: 12px; }
+    .resource-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px; background: #0f172a; border-radius: 12px;
+      transition: background 0.2s; border: 1px solid transparent;
+    }
+    .resource-link:hover { background: #334155; }
+    .resource-link-left { display: flex; align-items: center; gap: 12px; }
+    .resource-link-left span { font-weight: 500; font-size: 0.9375rem; }
+    .resource-link svg { color: #64748b; transition: color 0.2s; }
+    .resource-link:hover svg { color: #fff; }
+    .contacts-panel-footer { margin-top: 32px; padding-top: 32px; border-top: 1px solid #334155; }
+    .btn-download-big {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; background: #059669; color: #fff; border: none;
+      font-weight: 700; font-size: 1rem; padding: 16px; border-radius: 12px;
+      transition: background 0.2s;
+      box-shadow: 0 8px 24px rgba(5,150,105,0.25);
+    }
+    .btn-download-big:hover { background: #10b981; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #020617; color: #64748b;
+      padding: 48px 0; border-top: 1px solid #0f172a;
+    }
+    .footer-inner {
+      display: flex; flex-direction: column; gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .footer-inner { flex-direction: row; justify-content: space-between; }
+    }
+    .footer-logo { display: flex; align-items: center; gap: 8px; }
+    .footer-logo-icon {
+      width: 32px; height: 32px; background: #1e293b;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .footer-logo span { font-weight: 700; color: #fff; }
+    .footer-copy { font-size: 0.875rem; text-align: center; color: #475569; }
+    .footer-links { display: flex; gap: 24px; font-size: 0.875rem; }
+    .footer-links a { transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+
+    /* ===== ICON SVG HELPERS ===== */
+    svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <!-- Logo -->
+      <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">СоцПроект</span>
+          <span class="logo-sub">Выполнили: Буженинов Антон и Абакаров Юнус </span>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav">
+        <a href="#hero">Введение</a>
+        <a href="#federal">Федеральная</a>
+        <a href="#regional">Региональная</a>
+        <a href="#algorithm">Алгоритм</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="desktop-cta">
+        <a href="https://t.me/Studefamily_bot" target="_blank" style="padding-bottom: 12px; padding-top: 10px;" class="btn-download">
+          <img style="height: 20px; width: 20px;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAvklEQVR4nOWVsQ0CMQxF0wMjULMDOrorQEzEsRFCYgduDWjuaEGCBd7JEogUhsRRUiBeGTv/RU5h5/4GYA1cgB5YlRD0vOlKCM6e4FRCUHuCOrtAeKW7UpBLAEyBPfAgjPQcgJkl/Iqdm9yNEcjLU9nFCGLG8ol7jMBnA4yARglTa1bB+Hk2UQRqzSpoJAjYKgK1ZhWY+Rbcko+2tOBoHdFc6au0xtQ/qJS+RarAXyxWwotI1mGipAOWQcHPMQANjKIbrPg13wAAAABJRU5ErkJggg==" alt="bot">
+          Тг бот
+        </a>
+      </div>
+
+      <!-- Burger -->
+      <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+        <svg id="iconMenu" width="24" height="24" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg id="iconClose" width="24" height="24" viewBox="0 0 24 24" style="display:none"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#hero" class="mobile-link">Введение</a>
+    <a href="#federal" class="mobile-link">Федеральная поддержка</a>
+    <a href="#regional" class="mobile-link">Региональная поддержка</a>
+    <a href="#algorithm" class="mobile-link">Алгоритм действий</a>
+    <a href="#contacts" class="mobile-link">Контакты</a>
+    
+      <a href="https://t.me/Studefamily_bot" target="_blank" style="color: white;" class="btn-download-mobile">
+
+      <img style="height: 20px; width: 20px;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAvklEQVR4nOWVsQ0CMQxF0wMjULMDOrorQEzEsRFCYgduDWjuaEGCBd7JEogUhsRRUiBeGTv/RU5h5/4GYA1cgB5YlRD0vOlKCM6e4FRCUHuCOrtAeKW7UpBLAEyBPfAgjPQcgJkl/Iqdm9yNEcjLU9nFCGLG8ol7jMBnA4yARglTa1bB+Hk2UQRqzSpoJAjYKgK1ZhWY+Rbcko+2tOBoHdFc6au0xtQ/qJS+RarAXyxWwotI1mGipAOWQcHPMQANjKIbrPg13wAAAABJRU5ErkJggg==" alt="bot">
+          Тг бот
+
+      </a>
+   
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg-1"></div>
+  <div class="hero-bg-2"></div>
+  <div class="container">
+    <div style="margin-top: -50px;" class="hero-grid">
+      <!-- Left -->
+      <div>
+        
+        <h1>Гайд для <span>молодых студенческих семей</span> Ленобласти</h1>
+        <p class="hero-desc">
+          Создание семьи во время учебы — это смелый и важный шаг, и государство готово вас поддержать.
+          Узнайте обо всех выплатах, льготах и жилищных программах в одном месте.
+        </p>
+        <div class="hero-btns">
+          <a href="#federal" class="btn-primary">
+            Узнать меры поддержки
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#algorithm" class="btn-secondary">С чего начать?</a>
+        </div>
+        <div class="hero-checks">
+          <div class="hero-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" style="color:#10b981"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Федеральные выплаты
+          </div>
+          <div class="hero-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" style="color:#10b981"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Региональные льготы
+          </div>
+          <div class="hero-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" style="color:#10b981"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Жилищные программы
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="hero-image-wrap">
+        <div class="hero-image-box">
+          <img
+            src="https://dobro.press/wp-content/uploads/2024/10/family-drawing-together-home-scaled-e1728910816560.jpg"
+            alt="Счастливая молодая семья"
+          />
+          <div class="floating-card">
+            <div class="floating-card-top">
+              <div style="padding-bottom: 4.5px"  class="floating-icon">+</div>
+              <div>
+                <div class="floating-label">Молодая семья</div>
+                <div class="floating-value">До 35 лет</div>
+              </div>
+            </div>
+            <div style="margin-left: 8px" class="progress-bar">
+              <div  style="padding-left: 8px" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEDERAL SUPPORT ===== -->
+<section id="federal">
+  <div class="container">
+    <div class="section-header">
+      <h2>Федеральная поддержка</h2>
+      <p class="section-desc">Базовые выплаты и пособия, гарантированные государством на федеральном уровне для поддержки молодых семей по всей стране.</p>
+    </div>
+    <div class="federal-grid">
+
+      <!-- Card 1 -->
+      <div class="federal-card">
+        <div class="federal-card-top">
+          <div class="card-icon blue">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </div>
+          <div class="card-amount">
+            <div class="card-amount-value">630 380 ₽</div>
+            <div class="card-amount-desc">на первого ребенка</div>
+          </div>
+        </div>
+        <h3>Материнский (семейный) капитал</h3>
+        <div class="amount-secondary">
+          <strong>833 024 ₽</strong> — <span>на второго (если не получали на первого)</span>
+        </div>
+        <div class="card-details">
+          <div>
+            <span class="card-detail-label">Кто имеет право</span>
+            <p class="card-detail-text">Семьи при рождении (усыновлении) детей</p>
+          </div>
+          <div>
+            <span class="card-detail-label">Как оформить</span>
+            <p class="card-detail-text">Сертификат оформляется проактивно в личном кабинете на Госуслугах</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="federal-card">
+        <div class="federal-card-top">
+          <div class="card-icon emerald">
+            <svg width="28" height="28" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></svg>
+          </div>
+          <div class="card-amount">
+            <div class="card-amount-value">50% – 100%</div>
+            <div class="card-amount-desc">от регионального ПМ на ребенка</div>
+          </div>
+        </div>
+        <h3>Единое пособие</h3>
+        <div class="card-details">
+          <div>
+            <span class="card-detail-label">Кто имеет право</span>
+            <p class="card-detail-text">Беременные женщины и семьи с детьми до 17 лет (с доходом ниже ПМ)</p>
+          </div>
+          <div>
+            <span class="card-detail-label">Как оформить</span>
+            <p class="card-detail-text">Подача заявления через Госуслуги, МФЦ или СФР</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="federal-card">
+        <div class="federal-card-top">
+          <div class="card-icon purple">
+            <svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>
+          </div>
+          <div class="card-amount">
+            <div class="card-amount-value">24 604 ₽</div>
+            <div class="card-amount-desc">разовая выплата</div>
+          </div>
+        </div>
+        <h3>Единовременное пособие при рождении</h3>
+        <div class="card-details">
+          <div>
+            <span class="card-detail-label">Кто имеет право</span>
+            <p class="card-detail-text">Один из родителей (студентам выплачивается через СФР)</p>
+          </div>
+          <div>
+            <span class="card-detail-label">Как оформить</span>
+            <p class="card-detail-text">Оформляется через СФР с предоставлением справки из ВУЗа</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="federal-card">
+        <div class="federal-card-top">
+          <div class="card-icon rose">
+            <svg width="28" height="28" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="card-amount">
+            <div class="card-amount-value">Размер стипендии</div>
+            <div class="card-amount-desc">единовременно за 140 дней</div>
+          </div>
+        </div>
+        <h3>Пособие по беременности и родам</h3>
+        <div class="card-details">
+          <div>
+            <span class="card-detail-label">Кто имеет право</span>
+            <p class="card-detail-text">Студентки очного отделения (на бюджете и платном)</p>
+          </div>
+          <div>
+            <span class="card-detail-label">Как оформить</span>
+            <p class="card-detail-text">Справка из медучреждения подается в деканат ВУЗа</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== STUDENT BENEFITS ===== -->
+<section id="student-benefits">
+  <div class="container">
+    <div class="benefits-layout">
+      <div class="benefits-left">
+        <p style="font-size: 38px; font-weight: bold;">Льготы для студентов с детьми</p>
+        <p>Учеба и материнство совместимы! ВУЗы предоставляют особые условия для молодых родителей, чтобы вы могли успешно закончить образование.</p>
+        <div class="benefits-quote">
+          <p style=" margin-bottom: 10px; color: white;"> <span style="font-weight: bold;">«Нужно, чтобы это стало модным»: </span> <br> <br>В.В.Путин высказался о повышении рождаемости</p>
+        </div>
+      </div>
+      <div class="benefits-right">
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>Перевод на бюджет</h3>
+            <p>Студентки, родившие ребенка во время обучения, имеют приоритетное право перевода с платного обучения на бюджетные места (при их наличии).</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon amber">
+              <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/></svg>
+            </div>
+            <h3>Академический отпуск</h3>
+            <p>Предоставляется по беременности и родам, а также по уходу за ребенком до достижения им возраста 3 лет. В этот период за студентом сохраняется место.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            </div>
+            <h3>Социальная стипендия</h3>
+            <p>Если доход семьи студента с ребенком ниже прожиточного минимума, он может оформить государственную социальную стипендию в ВУЗе.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon purple">
+              <svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>Материальная помощь</h3>
+            <p>Единовременные выплаты из стипендиального фонда университета при рождении ребенка (сумма устанавливается внутренними актами ВУЗа).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOUSING PROGRAMS ===== -->
+<section id="housing">
+  <div class="container">
+    <div class="section-header">
+      <h2>Жилищные программы</h2>
+      <p class="section-desc">Государственные программы помощи в приобретении жилья для молодых семей.</p>
+    </div>
+    <div class="housing-grid">
+
+      <!-- Dark card -->
+      <div class="housing-card-dark">
+        <div class="housing-card-dark-glow"></div>
+        <div class="housing-card-content">
+          <div class="housing-card-top">
+            <div class="housing-icon-box">
+              <svg width="32" height="32" viewBox="0 0 24 24" style="color:#93c5fd"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+            </div>
+            <span class="housing-badge blue">До 2030 г.</span>
+          </div>
+          <h3>Семейная ипотека 6%</h3>
+          <p>Льготная ставка на покупку квартиры в новостройке или строительство частного дома.</p>
+          <div class="housing-details-dark">
+            <div class="housing-detail-item">
+              <div class="dot dot-blue"></div>
+              <span><strong>Для кого:</strong> Семьи с детьми, где есть ребенок до 6 лет включительно.</span>
+            </div>
+            <div class="housing-detail-item">
+              <div class="dot dot-blue"></div>
+              <span><strong>Первый взнос:</strong> от 20% (можно маткапитал).</span>
+            </div>
+            <div class="housing-detail-item">
+              <div class="dot dot-blue"></div>
+              <span><strong>Лимит кредита:</strong> до 12 млн ₽ для Ленинградской области.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Light card -->
+      <div class="housing-card-light">
+        <div class="housing-card-light-glow"></div>
+        <div class="housing-card-content">
+          <div class="housing-card-top">
+            <div class="housing-icon-box" style="background:#d1fae5">
+              <svg width="32" height="32" viewBox="0 0 24 24" style="color:#059669"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span class="housing-badge emerald">Субсидия</span>
+          </div>
+          <h3>Программа «Молодая семья»</h3>
+          <p>Государство оплачивает часть стоимости жилья (субсидия), деньги возвращать не нужно.</p>
+          <div class="housing-details-light">
+            <div class="housing-detail-item-light">
+              <div class="dot dot-emerald" style="flex-shrink:0;margin-top:7px"></div>
+              <span><strong>Размер выплаты:</strong> 35% от расчетной стоимости жилья для семей с детьми.</span>
+            </div>
+            <div class="housing-detail-item-light">
+              <div class="dot dot-emerald" style="flex-shrink:0;margin-top:7px"></div>
+              <span><strong>Условия:</strong> Возраст супругов до 35 лет; семья нуждается в улучшении жилищных условий.</span>
+            </div>
+            <div class="housing-detail-item-light">
+              <div class="dot dot-emerald" style="flex-shrink:0;margin-top:7px"></div>
+              <span><strong>Доходы:</strong> Наличие доходов для оплаты остаточной стоимости.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== REGIONAL PROGRAMS ===== -->
+<section id="regional">
+  <div class="container">
+    <div class="regional-layout">
+      <div class="regional-left">
+        <div class="badge">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ленинградская область
+        </div>
+        <h2>Региональная поддержка</h2>
+        <p>Помимо федеральных выплат, регион предоставляет собственные меры поддержки, чтобы жизнь молодых семей была более комфортной.</p>
+        <img
+          src="https://images.unsplash.com/photo-1696238572906-2a85322d2152?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80"
+          alt="Семья и образование"
+          class="regional-img"
+        />
+      </div>
+      <div class="regional-right">
+        <div class="regional-card">
+
+          <div class="regional-item">
+            <div class="regional-item-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg>
+            </div>
+            <div class="regional-item-body">
+              <h3>Региональный материнский капитал</h3>
+              <p>Выплачивается в Ленобласти при рождении (усыновлении) третьего и последующих детей дополнительно к федеральному.</p>
+              <div class="amount-pill">126 936 ₽</div>
+            </div>
+          </div>
+
+          <div class="regional-item">
+            <div class="regional-item-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect width="20" height="5" x="2" y="7"/><line x1="12" x2="12" y1="22" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+            <div class="regional-item-body">
+              <h3>Подарок новорожденному</h3>
+              <p>Каждая семья, где родился ребенок в Ленинградской области, получает подарочный набор принадлежностей или денежную компенсацию.</p>
+              <div class="amount-pill">Набор или 33 000 ₽</div>
+            </div>
+          </div>
+
+          <div class="regional-item">
+            <div class="regional-item-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24"><path d="M3 10h18V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21.29 14.7a2.43 2.43 0 0 0-2.65-.52c-.3.12-.57.3-.8.53l-.34.34-.35-.34a2.43 2.43 0 0 0-2.65-.53c-.3.12-.56.3-.79.53-.95.94-.95 2.48.2 3.44L17.5 21l3.6-3.49c1.18-.96 1.15-2.5.19-3.81z"/></svg>
+            </div>
+            <div class="regional-item-body">
+              <h3>Ежемесячное пособие</h3>
+              <p>Выплаты на приобретение детских товаров и питания. Размер зависит от критерия нуждаемости семьи.</p>
+              <div class="amount-pill">до 3 лет</div>
+            </div>
+          </div>
+
+          <div class="regional-note">
+            <span class="regional-note-star">*</span>
+            <span><strong>Важно:</strong> Для получения региональных мер поддержки требуется наличие постоянной или временной регистрации на территории Ленинградской области. Студенты, проживающие в общежитии, могут оформить временную регистрацию по месту пребывания.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ALGORITHM ===== -->
+<section id="algorithm">
+  <div class="container">
+    <div class="section-header">
+      <h2>Пошаговый алгоритм</h2>
+      <p class="section-desc">6 простых шагов для молодых студенческих семей: с чего начать оформление всех льгот и выплат.</p>
+    </div>
+    <div class="algorithm-wrap">
+      <div class="connector-line"></div>
+      <div class="algorithm-grid">
+
+        <div class="step-item">
+          <div class="step-icon-wrap">
+            <div class="step-icon-outer">
+              <div class="step-icon-inner blue">
+                <svg width="32" height="32" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              </div>
+            </div>
+            <div class="step-number">1</div>
+          </div>
+          <h3>Собрать документы</h3>
+          <p>Паспорта, свидетельство о браке и рождении ребенка. Студентам — справки об обучении.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-icon-wrap">
+            <div class="step-icon-outer">
+              <div class="step-icon-inner purple">
+                <svg width="32" height="32" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+              </div>
+            </div>
+            <div class="step-number">2</div>
+          </div>
+          <h3>Оформить статус</h3>
+          <p>Получить СНИЛС, ИНН и полис ОМС на ребенка через ЗАГС или Госуслуги.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-icon-wrap">
+            <div class="step-icon-outer">
+              <div class="step-icon-inner amber">
+                <svg width="32" height="32" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10"/><path d="m4 6 8-4 8 4"/></svg>
+              </div>
+            </div>
+            <div class="step-number">3</div>
+          </div>
+          <h3>Обратиться в ВУЗ</h3>
+          <p>Подать заявление в деканат на academ отпуск, матпомощь или переход на бюджет.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-icon-wrap">
+            <div class="step-icon-outer">
+              <div class="step-icon-inner rose">
+                <svg width="32" height="32" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+            </div>
+            <div class="step-number">4</div>
+          </div>
+          <h3>Оформить выплаты</h3>
+          <p>Подать заявления на Единое пособие и маткапитал в МФЦ или на Госуслугах.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-icon-wrap">
+            <div class="step-icon-outer">
+              <div class="step-icon-inner emerald">
+                <svg width="32" height="32" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+            </div>
+            <div class="step-number">5</div>
+          </div>
+          <h3>Жилищные вопросы</h3>
+          <p>Узнать в администрации о включении в программу «Молодая семья» или Ипотеку.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-icon-wrap">
+            <div class="step-icon-outer">
+              <div class="step-icon-inner indigo">
+                <svg width="32" height="32" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+              </div>
+            </div>
+            <div class="step-number">6</div>
+          </div>
+          <h3>Получать поддержку</h3>
+          <p>Регулярно обновлять данные при изменении дохода для пролонгации выплат.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section id="contacts">
+  <div class="container">
+    <div class="contacts-grid">
+      <!-- Left -->
+      <div>
+        <h2>Остались вопросы?</h2>
+        <p style="color:#cbd5e1;font-size:1.125rem;margin-bottom:40px;">
+          Вы всегда можете получить бесплатную консультацию и подать заявления в официальных ведомствах.
+        </p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" style="color:#34d399"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 16 19.79 19.79 0 0 1 1.92 7.38a2 2 0 0 1 1.94-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-title">Горячая линия СФР</div>
+              <a href="tel:88001000001" class="contact-phone emerald">8 (800) 100-00-01</a>
+              <p class="contact-note">Звонок бесплатный по всей России</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" style="color:#60a5fa"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-title">МФЦ Ленинградской области</div>
+              <p style="color:#94a3b8;font-size:0.875rem;margin-bottom:4px;">Единый справочный телефон:</p>
+              <a href="tel:88005000047" class="contact-phone blue">8 (800) 500-00-47</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="contacts-panel">
+        <h3>Полезные ресурсы</h3>
+        <div class="resource-links">
+          <a href="https://gosuslugi.ru" target="_blank" rel="noopener" class="resource-link">
+            <div class="resource-link-left">
+              <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <span>Портал Госуслуг</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <a href="https://social.lenobl.ru" target="_blank" rel="noopener" class="resource-link">
+            <div class="resource-link-left">
+              <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <span>Соцзащита Ленобласти</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <a href="https://lenobl.ru" target="_blank" rel="noopener" class="resource-link">
+            <div class="resource-link-left">
+              <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <span>Администрация региона (lenobl.ru)</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+        </div>
+        <div class="contacts-panel-footer">
+          <a href="https://t.me/Studefamily_bot" target="_blank" class="btn-download-big">
+            <img style="height: 20px; width: 20px;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAvklEQVR4nOWVsQ0CMQxF0wMjULMDOrorQEzEsRFCYgduDWjuaEGCBd7JEogUhsRRUiBeGTv/RU5h5/4GYA1cgB5YlRD0vOlKCM6e4FRCUHuCOrtAeKW7UpBLAEyBPfAgjPQcgJkl/Iqdm9yNEcjLU9nFCGLG8ol7jMBnA4yARglTa1bB+Hk2UQRqzSpoJAjYKgK1ZhWY+Rbcko+2tOBoHdFc6au0xtQ/qJS+RarAXyxWwotI1mGipAOWQcHPMQANjKIbrPg13wAAAABJRU5ErkJggg==" alt="bot">
+          Тг бот
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" style="color:#10b981"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <span>Соцпроект</span>
+      </div>
+      <div class="footer-copy">
+        &copy; <span id="year"></span> Информационный гайд. Все права защищены.<br/>
+        Разработано в целях информационной поддержки.
+      </div>
+      <div class="footer-links">
+        <a href="#"></a>
+        <a href="#">О проекте</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Set current year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const iconMenu  = document.getElementById('iconMenu');
+  const iconClose = document.getElementById('iconClose');
+
+  burgerBtn.addEventListener('click', function() {
+    const isOpen = mobileNav.classList.toggle('open');
+    iconMenu.style.display  = isOpen ? 'none'  : 'block';
+    iconClose.style.display = isOpen ? 'block' : 'none';
+  });
+
+  // Close mobile nav when a link is clicked
+  document.querySelectorAll('.mobile-link').forEach(function(link) {
+    link.addEventListener('click', function() {
+      mobileNav.classList.remove('open');
+      iconMenu.style.display  = 'block';
+      iconClose.style.display = 'none';
+    });
+  });
+
+  // Smooth scroll for anchor links (older browser fallback)
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Intersection Observer: fade-in sections on scroll
+  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -60px 0px' };
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.federal-card, .benefit-card, .housing-card-dark, .housing-card-light, .regional-item, .step-item').forEach(function(el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
